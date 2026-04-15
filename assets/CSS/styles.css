@@ -1,0 +1,217 @@
+/*root = seletor de elementos raiz do documento, usado para definir variaveis CSS Globais*/
+
+
+:root {
+ --bg--dark: #291B38; /*variavel para cor de fundo*/
+ --bg--card: #371F50; /*variavel para corde fundo do card */
+ --primary-neon: #6E2AB8; /*variavel para cor neon primaria*/
+ --segundary--neon: #7242A5; /*variavel de cor neon secundaria*/
+ --text-main: #fff; /*variavel de cor de texto principal*/
+ --text-dim: #bab9b9; /*variavel de cor de texto secundaria*/
+ --transition: all 0.3s ease; /*variavel de transição suave de 0.3*/
+ 
+}
+
+/*removendo o CSS padrão do navegador*/
+* {
+    margin: 0%; /* remove todas as margens externas*/
+    padding: 0%; /*remove todos os preenchimentos internos*/
+    box-sizing: border-box; /* inclui padding e border na largura/altura total do elemento*/
+}
+
+/*estilização universal de html*/
+html {
+    scroll-behavior: smooth; /*define a rolagem suave para ancoras*/
+}
+
+body {
+    font-family: 'Kanit', sans-serif; /*define a familia da font como primaria*/
+    background-color: var(--bg--dark); /*define a cor de fundo usando variavel*/
+    color: var(--text-main); /*define cor de texto usando variavel*/
+    line-height: 1.6; /*define altura da linha para melhor legibilidade*/
+    overflow-x:hidden; /*esconde overflow (barra horizontal)*/
+}
+
+
+/*Classe para o container centralizado*/
+.container {
+    max-width: 1200px; /*define largura maxima do container*/
+    margin: 0 auto; /*centraliza o container horizontalmente*/
+    padding: 0 20px; /*adiciona o preenchimento lateral*/
+}
+
+/*navbar-classe para barra de navegação*/
+.navbar {
+   height: 80px; /*altura fixa navbar*/
+   display: flex; /*usa flexbox para o layout*/
+   align-items: center; /*alinha os itens verticalmente ao centro*/
+   background-color: rgba(rgb(20, 6, 36), green, blue, 0.95);
+   position: sticky; /*fixa o navbar no topo durante a rolagem*/
+   top: 0%; /*posiciona o topo do viewport*/
+   z-index: 1000; /*Garante que o navbar fique acima dos outros elementos*/
+   border-bottom: 1px solid #371F50;
+}
+
+/*flex-nav-Classe para o layout flexivel da navegação*/
+.flex-nav {
+    display: flex; /*flexbox para alinhamento*/
+    justify-content: space-between; /*justifica o espaço antre os elementos igualmente*/
+    align-items: center; /*alinha as linhas verticalmente ao centro*/
+    width: 100%; 
+}
+
+/*logo*/
+.logo {
+    font-size: 1.5rem;/*tamanho de font maior */
+    font-weight: 700;/*peso da fonte*/
+letter-spacing: -1px;/*espacamento entre as letras fica reduzido*/
+}
+/*estiliza a parte do logo colorida*/
+.logo span {
+    color: var(--primary-neon);/*cor do texto usando variavel*/
+}
+ 
+/*lista de menu*/
+ 
+.nav-menu ul {
+    display: flex;/*layout flexivel horizontal*/
+    list-style: none;/*remover os marcadores da lista*/
+}
+ 
+.nav-menu ul li a {
+    color: var(--text-dim);/*cor do texto usando variavel*/
+text-decoration: none;/*remove o sublinhado*/
+margin: 0 15px; /*espaçamento apenas nas laterais*/
+font-size: 0.9rem;/*fonte no tamanho menor*/
+transition: var(--transition);/*transição suave*/
+}
+/*estado de hover dos links*/
+.navmenuaul li a:hover {
+    color: var(--segundary--neon);/*cor do texto usando variavel*/
+}
+ 
+/*classe dos botoes de entrar e criar sua conta*/
+.btn {
+    padding: 10px 22px;/*espaçamento interno*/
+    border-radius: 8px;/*bordas  arredondadas*/
+    text-decoration: none;/*remove o sublinhado*/
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;/*exibe como um bloco em linha*/
+}
+.btn-neon{
+    background: linear-gradient(135deg, var(--primary-neon), #9d50bb);
+    color: #ffff;
+    box-shadow: 0 4px 15px rgba(123, 47, 247, 0.3);/*sombra colorida*/
+}
+.btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(123, 47, 247, 0.3)
+}
+.btn-outline {
+    border: 1px solid var(--primary-neon);
+    color: #fff;
+}
+ 
+.btn-outline:hover {
+    background: rgba(123, 47, 247, 0.1);
+}
+ 
+/*hero section*/
+ 
+/*hero clase para seção principal*/
+.hero {
+    padding: 100px 0;/*prenchimento vertical*/
+    min-height: calc(100vh - 80px);/*altura minima da view port menos o navbar*/
+    display: flex;/*flexbox para centralizar */
+    align-items: center;/*alinha os items ao centro*/
+}
+ 
+/*grid hero grid para o layout da seção hero*/
+.grid-hero {
+    display: grid; /*usa css grid*/
+    grid-template-columns: 1fr 1fr; /*duas colunas iguais*/
+    gap: 40px; /*espaçamento entre as colunas*/
+    align-items: center;/*alinha as colunas ao centro*/
+}
+ 
+/*classe do texto gradiente*/
+.text-gradiente {
+background: linear-gradient(to right, var(--primary-neon), var(--segundary--neon));/* cor do fundo gradiente horizontal*/
+-webkit-background-clip: text;/*aplicar gradiente ao texto*/
+-webkit-text-fill-color: transparent;/*torna o texto trasparente para mostrar p gradiente*/
+}
+ 
+/*titulo da seção hero*/
+.hero-text h1 {
+    font-size: 3.5rem;/*tamanho da fonte*/
+    line-height: 1.1;/*altura da linha*/
+    margin-bottom: 20px;
+}
+/*paragrafo da seção*/
+.herp-text p{
+    font-size: 1.1rem;/*fonte tamano medio*/
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+ 
+.card-mokup{
+    border-radius: 20px;
+    position: relative;/*posicionamento */
+}
+.card-mokup img {
+    width: 100%;
+}
+ 
+ /*features*/
+ /*Classe de seção de funcionalidades*/
+ .features {
+    padding: 40px 0; /*preenchimento aspas vertical*/
+    background: #371F50;
+}
+
+/*Classe do titulo da seção*/
+.section-title {
+    text-align: center; /*Alinhamento do texto ao centro*/
+    margin-bottom: 50px; /*espaçamento inferior*/
+    font-size: 2rem; /*Tamanho da fonte*/
+}
+.text {
+    margin: 60px 0; /*espaçamento vertical*/
+}
+
+.grid-feature {
+    display: grid; /*aplica css grid no ontainer (deixa responsivel por multiplas colunas)*/
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /*define as colunas responsivas com largura minima, valor: repeat(auto-fit, (minmax 250px,1fr)) cria grid adaptavel que se ajusta ao tamanho da tela, garantindo minimo de 250px para cada coluna*/
+    gap: 25px; /*define espaçamento entre os cards (ou elemento)*/
+}
+
+/*Classe para cards de funcinalidades*/
+.feature-card {
+    background: var(--bg--card); /*cor de fundo usando variavel*/
+    padding: 40px 30px;/*espaçamento interno*/
+    border-radius: 10px;/*arredonda a borda*/
+    transition: var(--transition); /*aplica uma transição suave ao card*/
+
+}
+
+.feature-card:hover {
+    border-color: var(--segundary--neon); /*cor da borda*/
+    transform: translateY(-10px); /*move o card para cima*/
+}
+
+.feature-card .icon {
+    font-size: 2.5rem; /*tamanho dos icones*/
+    margin-bottom: 20px; /*espaçamento inferior*/
+}
+ 
+/*responsividade para outras telas*/
+@media (max-width: 992) {
+    .nav-menu
+    .nav-btns {
+        display: none;/*ocultar os elementos*/
+    }
+   
+}
+ 
